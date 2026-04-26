@@ -1,7 +1,7 @@
 /**
  * src/pages/units/Unit2Content.jsx
- * Unit II — Cryptography & Network Security Fundamentals
- * Native JSX — no dangerouslySetInnerHTML
+ * Unit II — Complete Solutions
+ * User Authentication and Access Control
  */
 
 import {
@@ -17,621 +17,674 @@ import {
   Mono,
   Note,
   Table,
-  Flow,
 } from "../../components/unit/UnitPrimitives.jsx";
 
 export default function Unit2Content() {
   return (
     <div>
-      <SectionLabel>Part A — Repeated questions (high priority)</SectionLabel>
+      <SectionLabel>Part A — Repeated questions (high priority for exams)</SectionLabel>
 
-      {/* Q1 */}
+      {/* Q11 */}
       <QuestionCard
-        id="u2q1"
-        badge="Q1"
+        id="u2q11"
+        badge="Q11"
+        badgeVariant="rep"
+        marks="4 marks"
+        marksVariant="m4"
+        title="List any four biometric mechanisms / Explain the working of biometric access control with an example."
+      >
+        <Label>What is biometric access control?</Label>
+        <BodyText>
+          Biometric access control is a security system that uses unique physical or behavioural
+          characteristics of a person to verify identity and grant access. It replaces traditional passwords with
+          biological traits that cannot be stolen, lost, or forgotten.
+        </BodyText>
+
+        <Label>How biometric system works (block diagram flow)</Label>
+        <Step n={1}>
+          <strong>Sensor:</strong> A hardware device (camera, fingerprint scanner, microphone) captures the biometric
+          input from the user.
+        </Step>
+        <Step n={2}>
+          <strong>Pre-processing:</strong> Raw data is cleaned and enhanced to remove noise (e.g., image sharpening
+          for fingerprint).
+        </Step>
+        <Step n={3}>
+          <strong>Feature Extractor:</strong> Software identifies unique data points (e.g., fingerprint ridge
+          patterns, iris rings). These are called match points.
+        </Step>
+        <Step n={4}>
+          <strong>Template Generator:</strong> Match points are converted into a digital template using an algorithm
+          and stored in a database during enrollment.
+        </Step>
+        <Step n={5}>
+          <strong>Matcher:</strong> When access is requested, a new scan is taken and compared with the stored
+          template. If similarity exceeds a threshold, access is granted.
+        </Step>
+        <Step n={6}>
+          <strong>Application Device:</strong> The door lock, computer, or system receives the match result and
+          grants or denies access.
+        </Step>
+
+        <Hr />
+
+        <Label>Four biometric mechanisms (types)</Label>
+        <Grid cols={2}>
+          <Card>
+            <strong>1. Fingerprint identification</strong>
+            Fingerprint ridges are unique from birth and do not change with age. The scanner captures the ridge pattern and compares it with stored templates. Most commonly used biometric — found in phones, laptops, and attendance systems.
+          </Card>
+          <Card>
+            <strong>2. Retina scan</strong>
+            Analyzes the capillary blood vessels at the back of the eye using low-intensity infrared light. The pattern stays the same throughout life. Extremely accurate but requires close proximity to scanner. Used in high-security areas.
+          </Card>
+          <Card>
+            <strong>3. Iris scan</strong>
+            Analyzes over 200 data points in the colored ring (iris) surrounding the pupil. Unique for every individual, even identical twins. More hygienic than fingerprint — works without physical contact.
+          </Card>
+          <Card>
+            <strong>4. Voice pattern analysis</strong>
+            Analyzes pitch, tone, cadence, and frequency of a person's voice. Used in phone-based authentication systems. May be affected by illness (cold, etc.) which changes voice characteristics.
+          </Card>
+          <Card>
+            <strong>5. Face recognition</strong>
+            Uses relative distances between facial landmarks (eyes, nose, jaw) to generate a unique faceprint. Used in smartphones and surveillance. Can be affected by changes in lighting or aging.
+          </Card>
+          <Card>
+            <strong>6. Hand geometry</strong>
+            Measures the shape and dimensions of a person's hand — length of fingers, width of palm. Used in physical access control (e.g., workplace entry systems). Less accurate than fingerprint or iris.
+          </Card>
+        </Grid>
+
+        <Note>
+          Example: An employee places their finger on the scanner at an office entrance. The system reads
+          the ridges, converts them into a template, compares it with the stored template in the database. If the match
+          score is above the threshold, the door unlocks.
+        </Note>
+      </QuestionCard>
+
+      {/* Q12 */}
+      <QuestionCard
+        id="u2q12"
+        badge="Q12"
+        badgeVariant="rep"
+        marks="4 marks"
+        marksVariant="m4"
+        title="Explain any two password attacks (Piggybacking, Shoulder Surfing, Dumpster Diving, Guessing)."
+      >
+        <Label>Attack 1: Shoulder Surfing</Label>
+        <BodyText className="mb-2">
+          Shoulder surfing is a password attack technique in which the attacker
+          directly observes a victim entering their password, PIN, or other sensitive information — usually by looking
+          over their shoulder.
+        </BodyText>
+        <Grid cols={2}>
+          <Card>
+            <strong>How it happens</strong>
+            The attacker physically positions themselves near the victim — at an ATM, a cybercafe, an airport kiosk, or on public transport — and watches the screen or keypad as the person types their credentials.
+          </Card>
+          <Card>
+            <strong>Long-distance variant</strong>
+            Can also be done from a distance using binoculars, a camera, or other vision-enhancing tools, making it difficult for the victim to notice.
+          </Card>
+          <Card>
+            <strong>Common targets</strong>
+            ATM PIN entry, password typing at public computers, mobile phone unlock codes, credit card POS terminal entry, public payphone PIN codes.
+          </Card>
+          <Card>
+            <strong>Prevention</strong>
+            Shield the keypad or screen with your body or cupped hand while typing. Use privacy screen filters on laptops. Be aware of surroundings in public places.
+          </Card>
+        </Grid>
+
+        <Hr />
+
+        <Label>Attack 2: Dumpster Diving</Label>
+        <BodyText className="mb-2">
+          Dumpster diving is the act of searching through discarded trash —
+          physical or digital — to find sensitive information such as passwords, login credentials, company directories,
+          printed emails, or storage media.
+        </BodyText>
+        <Grid cols={2}>
+          <Card>
+            <strong>What can be found</strong>
+            Printed password lists, company phone directories, old hard drives, CDs/DVDs, printed emails, bank statements, network diagrams, employee ID badges.
+          </Card>
+          <Card>
+            <strong>Why it works</strong>
+            People throw away documents without destroying them. Most dumpsters have no locks. Staff are often unaware of the information value of discarded material.
+          </Card>
+          <Card>
+            <strong>Famous example</strong>
+            Jerry Schneider (1968) found Pacific Telephone's equipment ordering documentation in the trash and used it to fraudulently order and resell hundreds of thousands of dollars worth of telephone equipment.
+          </Card>
+          <Card>
+            <strong>Prevention</strong>
+            Cross-cut shredding of all paper documents before disposal. Proper erasure/destruction of storage media. Staff training on secure disposal. Locked document bins.
+          </Card>
+        </Grid>
+      </QuestionCard>
+
+      {/* Q13 */}
+      <QuestionCard
+        id="u2q13"
+        badge="Q13"
+        badgeVariant="rep"
+        marks="4 marks"
+        marksVariant="m4"
+        title="Describe Piggybacking and Dumpster Diving / Shoulder Surfing in detail."
+      >
+        <Label>Piggybacking (Tailgating)</Label>
+        <BodyText className="mb-2">
+          Piggybacking is a physical security attack where an unauthorized person
+          gains entry to a restricted area by closely following an authorized person who has used their access card, PIN,
+          or credentials to open a door — without using their own authorization.
+        </BodyText>
+        <Grid cols={2}>
+          <Card>
+            <strong>How it works</strong>
+            The attacker waits near a secured door. When an authorized employee uses their access card, the attacker quickly walks in behind them before the door closes, taking advantage of the employee's social courtesy not to close the door on someone.
+          </Card>
+          <Card>
+            <strong>Wi-Fi Piggybacking</strong>
+            A second form involves using another person's wireless Internet connection without their permission. The attacker connects to an unprotected Wi-Fi network owned by a subscriber — sometimes called &quot;Wi-Fi squatting.&quot;
+          </Card>
+          <Card>
+            <strong>Laptop variant</strong>
+            An attacker asks to &quot;borrow&quot; an employee's laptop for a few minutes, during which they quickly install malicious software (keylogger, backdoor).
+          </Card>
+          <Card>
+            <strong>Prevention</strong>
+            Install door sensors / man-traps (one person per entry). Train employees never to allow tailgating. Use two-factor access (card + PIN). Security cameras at entry points.
+          </Card>
+        </Grid>
+        <Note>
+          Key distinction: &quot;Tailgating&quot; implies the authorized person does NOT consent; &quot;Piggybacking&quot; typically implies consent. Both are security threats regardless.
+        </Note>
+
+        <Hr />
+
+        <Label>Shoulder Surfing (cross-reference with Q12 for full detail)</Label>
+        <BodyText>
+          Shoulder surfing is direct observation of someone entering a password, PIN, or sensitive data. It
+          exploits physical proximity rather than technical means. Commonly occurs at ATMs, public computers, and mobile
+          phones. Prevention: shield your screen/keypad with your body when entering credentials.
+        </BodyText>
+      </QuestionCard>
+
+      {/* Q14 */}
+      <QuestionCard
+        id="u2q14"
+        badge="Q14"
+        badgeVariant="rep"
+        marks="4 marks"
+        marksVariant="m4"
+        title="State the features of (i) DAC — Discretionary Access Control (ii) MAC — Mandatory Access Control."
+      >
+        <Label>i. Discretionary Access Control (DAC)</Label>
+        <BodyText className="mb-2">
+          DAC is an access control mechanism where the owner of a resource (file,
+          folder, system) has the discretion to decide who can access it and what actions they can perform. Also called
+          Identity-Based Access Control (IBAC).
+        </BodyText>
+        <Grid cols={2}>
+          <Card>
+            <strong>Owner controls access</strong>
+            The user who creates or owns a file or object sets the access permissions. They can grant or revoke access rights to other users at any time.
+          </Card>
+          <Card>
+            <strong>ACL-based</strong>
+            Uses Discretionary Access Control Lists (DACLs) — a list of ACEs (Access Control Entries) specifying which users/groups can read, write, or execute each resource.
+          </Card>
+          <Card>
+            <strong>Operating system model</strong>
+            Used in UNIX/Linux (rwxr-xr-x file permissions) and Windows. Example: &quot;rw-r--r-- file.txt&quot; means owner can read+write, others can only read.
+          </Card>
+          <Card>
+            <strong>Drawback</strong>
+            Relies on end user to set correct security levels — incorrect permissions may be granted. Also, a subject's permissions are inherited by any program they execute (privilege escalation risk).
+          </Card>
+        </Grid>
+
+        <Hr />
+
+        <Label>ii. Mandatory Access Control (MAC)</Label>
+        <BodyText className="mb-2">
+          MAC is an access control mechanism where a central policy administrator
+          (the system/OS, not the individual user) enforces access rules based on security labels and clearances. Users
+          cannot alter access permissions regardless of resource ownership. Also called Rule-Based Access Control.
+        </BodyText>
+        <Grid cols={2}>
+          <Card>
+            <strong>Labels and levels</strong>
+            Every object (file, laptop, project) is assigned a classification label (e.g., Confidential, Secret, Top Secret). Subjects (users, processes) are assigned a privilege/clearance level.
+          </Card>
+          <Card>
+            <strong>Hierarchy-based</strong>
+            Access is only granted if the subject's clearance level is equal to or higher than the object's classification. A &quot;Secret&quot; user cannot access &quot;Top Secret&quot; files.
+          </Card>
+          <Card>
+            <strong>No user override</strong>
+            Individual users have no power to modify security policies or grant access. Only the central administrator can make changes — making it far more restrictive than DAC.
+          </Card>
+          <Card>
+            <strong>Use case</strong>
+            Used in government, military, and defense systems where strict data confidentiality is critical. Examples: Bell-LaPadula model (confidentiality), Biba model (integrity).
+          </Card>
+        </Grid>
+
+          <Table
+            headers={["Feature", "DAC", "MAC"]}
+            rows={[
+              ["Who controls access", "Resource owner (user)", "Central system administrator"],
+              ["Flexibility", "High — users can change permissions", "Low — no user can override policy"],
+              ["Security level", "Lower — dependent on user decisions", "Higher — enforced by system"],
+              ["Based on", "Identity of user (IBAC)", "Security labels and clearance levels"],
+              ["Common use", "General OS (UNIX, Windows)", "Government/military/defense systems"]
+            ]}
+          />
+      </QuestionCard>
+
+      {/* Q15 */}
+      <QuestionCard
+        id="u2q15"
+        badge="Q15"
+        badgeVariant="rep"
+        marks="4 marks"
+        marksVariant="m4"
+        title="Explain the terms Authorization and Authentication with respect to security."
+      >
+        <Label>Authentication</Label>
+        <BodyText className="mb-2">
+          Authentication is the process of verifying the identity of a user,
+          system, service, or application. It answers the question: &quot;Are you who you claim to be?&quot; It is the first step in
+          access control — you must be authenticated before you can be authorized.
+        </BodyText>
+        <Grid cols={2}>
+          <Card>
+            <strong>Purpose</strong>
+            To prevent unauthorized users from gaining access. It validates that credentials (username, password, biometric) match a registered identity in the system.
+          </Card>
+          <Card>
+            <strong>How it works</strong>
+            The entity whose identity needs to be proved is the claimant. The system verifying the identity is the verifier. Authentication succeeds when the claimant's credentials match the verifier's records.
+          </Card>
+          <Card>
+            <strong>Types of authentication factors</strong>
+            Something you know (password, PIN) | Something you have (OTP token, smart card) | Something you are (biometric — fingerprint, iris).
+          </Card>
+          <Card>
+            <strong>Authentication attacks</strong>
+            Brute force (trial-and-error guessing), Insufficient authentication (site allows access without proper verification), Weak password recovery (attacker can reset another user's password).
+          </Card>
+        </Grid>
+        <Note>
+          Example: When you type your Gmail username and password, Google authenticates you — verifying your identity against its database before allowing you in.
+        </Note>
+
+        <Hr />
+
+        <Label>Authorization</Label>
+        <BodyText className="mb-2">
+          Authorization is the process of determining what an already-authenticated user is allowed to do — what resources they can access and what actions they can perform.
+          It answers: &quot;What are you allowed to do?&quot; Authorization always comes after authentication.
+        </BodyText>
+        <Grid cols={2}>
+          <Card>
+            <strong>Purpose</strong>
+            To restrict authenticated users to only the data and actions they are permitted to use. Prevents privilege escalation and unauthorized data access even by legitimate users.
+          </Card>
+          <Card>
+            <strong>How it works</strong>
+            The system checks the user's privileges/permissions (stored in an ACL or role definition) and either permits or denies the requested operation on a specific resource.
+          </Card>
+          <Card>
+            <strong>Implementation methods</strong>
+            Access Control Lists (ACLs), Role-Based Access Control (RBAC), Attribute-Based Access Control (ABAC), Capability Lists.
+          </Card>
+          <Card>
+            <strong>Principle of least privilege</strong>
+            A core authorization principle — users should only be given the minimum access rights needed to perform their job, and nothing more.
+          </Card>
+        </Grid>
+
+          <Table
+            headers={["Aspect", "Authentication", "Authorization"]}
+            rows={[
+              ["Question answered", "Who are you?", "What can you do?"],
+              ["Happens", "First (before authorization)", "Second (after authentication)"],
+              ["Based on", "Credentials (password, biometric)", "Permissions / access rights / roles"],
+              ["Example", "Login with username + password", "Employee can read files but not delete them"]
+            ]}
+          />
+      </QuestionCard>
+
+      {/* Q16 */}
+      <QuestionCard
+        id="u2q16"
+        badge="Q16"
         badgeVariant="rep"
         marks="2 marks"
         marksVariant="m2"
-        title="Define Cryptography. What are the goals of cryptography?"
+        title="Identify any four individual user responsibilities in computer security."
       >
-        <Label>Definition</Label>
-        <BodyText>
-          Cryptography is the science and art of transforming readable data
-          (plaintext) into an unreadable form (ciphertext) and back, ensuring
-          secure communication in the presence of adversaries. It involves
-          techniques for encrypting and decrypting messages.
+        <BodyText className="mb-2">
+          Every individual user plays a critical role in maintaining computer security. The four key responsibilities are:
         </BodyText>
-        <Label>Goals of Cryptography</Label>
-        <Grid cols={3}>
-          <Card title="Confidentiality">
-            Ensures only authorized parties can read the message. Achieved via
-            encryption (AES, RSA).
-          </Card>
-          <Card title="Integrity">
-            Ensures data has not been altered in transit. Achieved via hash
-            functions and MACs.
-          </Card>
-          <Card title="Authentication">
-            Verifies the identity of the sender. Achieved via digital signatures
-            and certificates.
-          </Card>
-          <Card title="Non-Repudiation">
-            Prevents sender from denying they sent a message. Achieved via
-            digital signatures with public key crypto.
-          </Card>
-          <Card title="Key Exchange">
-            Allows two parties to securely establish a shared key over an
-            insecure channel (Diffie-Hellman).
-          </Card>
-          <Card title="Availability (indirect)">
-            Encryption-protected systems are more resilient as attackers cannot
-            easily alter data or inject commands.
-          </Card>
-        </Grid>
+        <Step n={1}>
+          <strong>Use strong, unique passwords:</strong> Select passwords that are long, complex (mix of letters,
+          numbers, symbols), and different for each account. Never write passwords down or share them. Change passwords
+          periodically.
+        </Step>
+        <Step n={2}>
+          <strong>Keep software and OS updated:</strong> Install security patches, hotfixes, and service packs
+          promptly. Unpatched software is one of the most common entry points for attackers.
+        </Step>
+        <Step n={3}>
+          <strong>Be aware of social engineering and phishing:</strong> Do not click on suspicious links or email
+          attachments. Verify the identity of anyone requesting sensitive information before providing it.
+        </Step>
+        <Step n={4}>
+          <strong>Follow secure disposal practices:</strong> Shred sensitive documents before discarding. Erase
+          storage media properly. Do not leave sensitive information visible on screen in public areas.
+        </Step>
+
+        <Bullet>
+          <strong>Bonus:</strong> Lock your workstation when leaving your desk. Report suspicious activity to the
+          IT/security team immediately. Use only authorized software and devices on corporate networks.
+        </Bullet>
       </QuestionCard>
 
-      {/* Q2 */}
+      {/* Q17 */}
       <QuestionCard
-        id="u2q2"
-        badge="Q2"
+        id="u2q17"
+        badge="Q17"
         badgeVariant="rep"
         marks="4 marks"
         marksVariant="m4"
-        title="Differentiate between Symmetric Key and Asymmetric Key Cryptography. Give examples."
+        title="Describe any four password selection criteria (password selection strategies)."
       >
+        <BodyText className="mb-2">
+          Password selection criteria are guidelines and strategies used to
+          create passwords that are hard to guess, hard to crack, yet memorable enough for authorized users. The four main
+          strategies are:
+        </BodyText>
+        <Grid cols={2}>
+          <Card>
+            <strong>1. User education</strong>
+            Inform users about the importance of choosing strong, hard-to-guess passwords. Provide clear guidelines: minimum length (8+ characters), mix of uppercase, lowercase, numbers, and special characters. Warn against using names, birthdays, or common words. Regular reminders and awareness programs reinforce good habits.
+          </Card>
+          <Card>
+            <strong>2. Computer-generated passwords</strong>
+            The system generates random, complex passwords rather than allowing user choice. These are highly secure because they are random in nature and follow no predictable pattern. Drawback: they are hard to remember, so users may write them down — introducing a new physical security risk.
+          </Card>
+          <Card>
+            <strong>3. Reactive password checking</strong>
+            The system periodically runs its own password-cracking program against the current password database. If any password is found to be easily guessable or weak, the system automatically cancels it and notifies the user to change it. Acts as a proactive housekeeping measure.
+          </Card>
+          <Card>
+            <strong>4. Proactive password checking</strong>
+            The most promising approach. Users choose their own passwords but the system evaluates each one in real time and accepts or rejects it based on a strength policy. If the password is too weak (dictionary word, too short, common pattern), the system immediately rejects it and asks the user to try again. Balances security with user autonomy.
+          </Card>
+        </Grid>
+        <Note>
+          Additional technique: Salting — the system adds a random value (salt) to each password before
+          hashing and storing it. This prevents two users with the same password from having the same stored hash, and
+          defeats pre-computed &quot;rainbow table&quot; attacks.
+        </Note>
+      </QuestionCard>
+
+      <SectionLabel>Part B — New K-Scheme practice questions (high risk for upcoming exams)</SectionLabel>
+
+      {/* NQ6 */}
+      <QuestionCard
+        id="u2nq6"
+        badge="NQ6"
+        badgeVariant="new"
+        marks="6 marks"
+        marksVariant="m6"
+        title="Compare DAC, MAC, RBAC, and ABAC on the basis of: security level, flexibility, administration ease, and use case."
+      >
+        <Label>Overview of all four access control models</Label>
+        <Grid cols={2}>
+          <Card>
+            <strong>DAC — Discretionary Access Control</strong>
+            Resource owners set permissions. Access rights are attached to each resource individually. The owner decides who can read, write, or execute their files.
+          </Card>
+          <Card>
+            <strong>MAC — Mandatory Access Control</strong>
+            A central authority enforces access based on security labels (Top Secret, Secret, Confidential) and subject clearance levels. No individual user can override policies.
+          </Card>
+          <Card>
+            <strong>RBAC — Role-Based Access Control</strong>
+            Access is based on the user's role (job function) in the organization. Users are assigned to roles; roles are assigned permissions. Access changes when the user's role changes.
+          </Card>
+          <Card>
+            <strong>ABAC — Attribute-Based Access Control</strong>
+            Access decisions are based on multiple attributes of the user, resource, and environment (e.g., department, time of day, location, device type). Highly granular and flexible.
+          </Card>
+        </Grid>
+
+        <Hr />
+
+        <Label>Detailed comparison table</Label>
         <Table
-          headers={["Feature", "Symmetric Key", "Asymmetric Key"]}
+          headers={["Feature", "DAC", "MAC", "RBAC", "ABAC"]}
           rows={[
-            [
-              "Keys used",
-              "Single shared secret key for both encryption and decryption",
-              "Key pair: public key (encrypt) and private key (decrypt)",
-            ],
-            [
-              "Speed",
-              "Very fast — suitable for bulk data encryption",
-              "Slow — computationally expensive; used for small data / key exchange",
-            ],
-            [
-              "Key distribution",
-              "Key must be securely shared beforehand (key distribution problem)",
-              "Public key can be freely distributed; private key is kept secret",
-            ],
-            [
-              "Scalability",
-              "Poor — n parties need n(n-1)/2 keys",
-              "Better — each party only needs one key pair",
-            ],
-            [
-              "Security model",
-              "Security depends on key secrecy",
-              "Security depends on mathematical hardness (factoring, DLP)",
-            ],
-            [
-              "Examples",
-              "AES, DES, 3DES, RC4, Blowfish",
-              "RSA, ECC, DSA, Diffie-Hellman",
-            ],
-            [
-              "Use cases",
-              "File encryption, disk encryption, bulk data transfer",
-              "TLS handshake, digital signatures, email (PGP), key exchange",
-            ],
+            ["Who decides access", "Resource owner (user)", "Central policy administrator", "System admin assigns roles; roles carry permissions", "Policy engine evaluates multiple attributes automatically"],
+            ["Security level", "Low — user errors can expose data", "Very High — no user override possible", "Medium-High — consistent role-based rules", "Very High — fine-grained and context-aware"],
+            ["Flexibility", "High — owner can change permissions freely", "Very Low — rigid labels and levels", "Moderate — roles can be updated centrally", "Very High — conditions can be highly customized"],
+            ["Administration ease", "Easy for small systems; becomes complex at scale", "Complex — labeling everything requires effort", "Easier at scale — manage roles, not individuals", "Complex — defining and maintaining attribute policies is demanding"],
+            ["Scalability", "Poor — managing per-user permissions grows quickly", "Moderate", "Good — add user to role, not to every resource", "Excellent — rules scale via attributes without modifying access lists"],
+            ["Based on", "Identity of user", "Security classification labels", "Job role / function", "Combination of attributes (user + resource + environment)"],
+            ["Example use case", "UNIX/Linux file permissions, Windows NTFS", "Military, government, intelligence agencies", "Hospital (doctor/nurse/admin roles), corporate IT", "Cloud platforms (AWS IAM policies), Zero Trust security"],
+            ["Standard example", "\"Owner can read/write; others read-only\"", "\"Secret-cleared users cannot access Top Secret files\"", "\"All 'Doctors' can view patient records\"", "\"Finance staff can access reports only during 9am–5pm from office IP\""]
           ]}
         />
         <Note>
-          In practice, hybrid encryption is used: asymmetric crypto exchanges a
-          symmetric key, then symmetric crypto encrypts the actual data. This
-          gives both security and speed. (TLS uses this approach.)
+          Summary for exam: DAC = owner decides. MAC = system enforces labels. RBAC = job role decides.
+          ABAC = multiple attributes decide. For modern enterprise security, RBAC and ABAC are preferred over DAC due to
+          better scalability and consistency.
         </Note>
       </QuestionCard>
 
-      {/* Q3 */}
+      {/* NQ7 */}
       <QuestionCard
-        id="u2q3"
-        badge="Q3"
-        badgeVariant="rep"
-        marks="4 marks"
-        marksVariant="m4"
-        title="Explain the DES (Data Encryption Standard) algorithm. What are its weaknesses?"
-      >
-        <Label>DES Overview</Label>
-        <BodyText>
-          DES is a symmetric block cipher developed by IBM and adopted as a
-          federal standard in 1977. It encrypts 64-bit blocks of data using a
-          56-bit key, using a Feistel network structure with 16 rounds.
-        </BodyText>
-        <Label>DES Process</Label>
-        <Step n={1}>
-          Initial Permutation (IP): 64-bit plaintext is permuted according to a
-          fixed table.
-        </Step>
-        <Step n={2}>
-          16 Feistel Rounds: Block is split into L (left) and R (right) 32-bit
-          halves. Each round: L(i) = R(i-1); R(i) = L(i-1) XOR F(R(i-1), K(i))
-          where F is the round function and K(i) is the round subkey.
-        </Step>
-        <Step n={3}>
-          The round function F involves: Expansion E (32→48 bits), XOR with
-          round key, 8 S-box substitutions (48→32 bits), P-box permutation.
-        </Step>
-        <Step n={4}>
-          16 subkeys (48 bits each) are derived from the 56-bit master key using
-          PC-1, circular shifts, and PC-2 permutations.
-        </Step>
-        <Step n={5}>
-          Final Permutation (IP⁻¹): Inverse of initial permutation applied to
-          produce 64-bit ciphertext.
-        </Step>
-        <Label>Weaknesses of DES</Label>
-        <Grid cols={2}>
-          <Card title="Short Key Length (56 bits)">
-            Only 2⁵⁶ ≈ 7.2 × 10¹⁶ possible keys. In 1999, DES was brute-forced
-            in 22 hours by the EFF's Deep Crack machine. Completely insecure
-            today.
-          </Card>
-          <Card title="64-bit Block Size">
-            Small block size leads to birthday paradox issues — after 2³² blocks
-            (~4 GB), patterns may emerge allowing attacks.
-          </Card>
-          <Card title="Weak and Semi-Weak Keys">
-            Certain key values produce only 1 or 4 distinct subkeys instead of
-            16, making encryption trivially weak.
-          </Card>
-          <Card title="Deprecated">
-            NIST formally withdrew DES in 2005. Replaced by AES (Advanced
-            Encryption Standard) with 128/192/256-bit keys.
-          </Card>
-        </Grid>
-        <Note>
-          Triple DES (3DES) applies DES three times (Encrypt-Decrypt-Encrypt)
-          with different keys, giving 112-bit effective security. Still used in
-          legacy banking systems but deprecated by NIST in 2023.
-        </Note>
-      </QuestionCard>
-
-      {/* Q4 */}
-      <QuestionCard
-        id="u2q4"
-        badge="Q4"
-        badgeVariant="rep"
-        marks="4 marks"
-        marksVariant="m4"
-        title="Explain AES (Advanced Encryption Standard). Why is it preferred over DES?"
-      >
-        <Label>AES Overview</Label>
-        <BodyText>
-          AES is a symmetric block cipher standardized by NIST in 2001,
-          replacing DES. It operates on 128-bit blocks and supports three key
-          lengths: 128-bit (10 rounds), 192-bit (12 rounds), and 256-bit (14
-          rounds). Based on the Rijndael algorithm by Daemen and Rijmen.
-        </BodyText>
-        <Label>AES Structure — Each Round Contains:</Label>
-        <Grid cols={2}>
-          <Card title="SubBytes">
-            Each byte of the 4×4 state matrix is replaced by another byte using
-            the AES S-box (non-linear substitution for confusion).
-          </Card>
-          <Card title="ShiftRows">
-            Rows of the state matrix are cyclically shifted left by 0, 1, 2, and
-            3 positions respectively (provides diffusion).
-          </Card>
-          <Card title="MixColumns">
-            Each column of the state matrix is multiplied by a fixed polynomial
-            over GF(2⁸) — further diffuses bits across columns.
-          </Card>
-          <Card title="AddRoundKey">
-            Each byte is XORed with a byte from the round key derived from the
-            key schedule (Key expansion using Rijndael key schedule).
-          </Card>
-        </Grid>
-        <Label>AES vs DES Comparison</Label>
-        <Table
-          headers={["Feature", "DES", "AES"]}
-          rows={[
-            ["Block size", "64 bits", "128 bits"],
-            ["Key size", "56 bits (insecure)", "128, 192, or 256 bits"],
-            [
-              "Number of rounds",
-              "16 Feistel rounds",
-              "10, 12, or 14 SPN rounds",
-            ],
-            [
-              "Structure",
-              "Feistel Network",
-              "Substitution-Permutation Network (SPN)",
-            ],
-            [
-              "Security status",
-              "Broken — deprecated 2005",
-              "Secure — current standard",
-            ],
-            [
-              "Speed (hardware)",
-              "Slower on modern hardware",
-              "Very fast; native CPU instructions (AES-NI)",
-            ],
-            [
-              "Attacks known",
-              "Brute-force in <1 day",
-              "No practical attack; best known is 4× faster than brute force (negligible)",
-            ],
-          ]}
-        />
-      </QuestionCard>
-
-      {/* Q5 */}
-      <QuestionCard
-        id="u2q5"
-        badge="Q5"
-        badgeVariant="rep"
-        marks="4 marks"
-        marksVariant="m4"
-        title="Explain the RSA algorithm with a numerical example."
-      >
-        <Label>RSA Key Generation</Label>
-        <Step n={1}>
-          Choose two large prime numbers p and q (in practice, 2048 bits each).
-        </Step>
-        <Step n={2}>
-          Compute n = p × q (modulus). n is used in both public and private
-          keys.
-        </Step>
-        <Step n={3}>Compute Euler's totient φ(n) = (p-1)(q-1).</Step>
-        <Step n={4}>
-          Choose public exponent e: 1 &lt; e &lt; φ(n) and gcd(e, φ(n)) = 1.
-          Common choice: e = 65537.
-        </Step>
-        <Step n={5}>
-          Calculate private exponent d: d = e⁻¹ mod φ(n) using Extended
-          Euclidean Algorithm.
-        </Step>
-        <Step n={6}>
-          Public key: (e, n) — share this. Private key: (d, n) — keep secret.
-          Discard p, q, φ(n).
-        </Step>
-        <Label>Numerical Example (small values)</Label>
-        <Mono>{`p = 61, q = 53
-n = p × q = 61 × 53 = 3233
-φ(n) = (61-1)(53-1) = 60 × 52 = 3120
-e = 17  (gcd(17, 3120) = 1 ✓)
-d = 17⁻¹ mod 3120 = 2753  (because 17 × 2753 = 46801 = 15 × 3120 + 1)
-
-Public key:  (e=17, n=3233)
-Private key: (d=2753, n=3233)
-
-Encrypt message M=65:
-C = M^e mod n = 65^17 mod 3233 = 2790
-
-Decrypt ciphertext C=2790:
-M = C^d mod n = 2790^2753 mod 3233 = 65 ✓`}</Mono>
-        <Note>
-          RSA security relies on the difficulty of factoring n = p × q into p
-          and q when n is very large (2048+ bits). If factored, the private key
-          can be derived. Quantum computers (Shor's algorithm) threaten RSA.
-        </Note>
-      </QuestionCard>
-
-      {/* Q6 */}
-      <QuestionCard
-        id="u2q6"
-        badge="Q6"
-        badgeVariant="rep"
-        marks="4 marks"
-        marksVariant="m4"
-        title="Explain the Diffie-Hellman Key Exchange algorithm with an example."
-      >
-        <Label>Purpose</Label>
-        <BodyText>
-          Diffie-Hellman (DH) is a key exchange protocol that allows two parties
-          to establish a shared secret key over an insecure public channel
-          without ever transmitting the key itself. Published by Whitfield
-          Diffie and Martin Hellman in 1976 — first public key cryptography
-          concept.
-        </BodyText>
-        <Label>Algorithm Steps</Label>
-        <Step n={1}>
-          Alice and Bob publicly agree on a large prime p and a primitive root g
-          (generator). (p and g are public.)
-        </Step>
-        <Step n={2}>
-          Alice chooses secret integer a, computes A = g^a mod p, and sends A to
-          Bob.
-        </Step>
-        <Step n={3}>
-          Bob chooses secret integer b, computes B = g^b mod p, and sends B to
-          Alice.
-        </Step>
-        <Step n={4}>
-          Alice computes shared key: K = B^a mod p = (g^b)^a mod p = g^(ab) mod
-          p.
-        </Step>
-        <Step n={5}>
-          Bob computes shared key: K = A^b mod p = (g^a)^b mod p = g^(ab) mod p.
-        </Step>
-        <Step n={6}>
-          Both arrive at the same shared secret K = g^(ab) mod p without ever
-          transmitting it!
-        </Step>
-        <Label>Numerical Example</Label>
-        <Mono>{`Public values: p = 23, g = 5
-
-Alice: a = 6 (secret)
-       A = 5^6 mod 23 = 15625 mod 23 = 8  → sends 8 to Bob
-
-Bob:   b = 15 (secret)
-       B = 5^15 mod 23 = 30517578125 mod 23 = 19  → sends 19 to Alice
-
-Alice: K = 19^6 mod 23 = 47045881 mod 23 = 2
-Bob:   K = 8^15 mod 23 = 35184372088832 mod 23 = 2 ✓
-
-Shared Secret = 2`}</Mono>
-        <Note>
-          An eavesdropper who sees p=23, g=5, A=8, B=19 cannot compute K without
-          solving the Discrete Logarithm Problem (computationally infeasible for
-          large values). DH is vulnerable to MITM attacks — use authenticated DH
-          (certificates) in practice.
-        </Note>
-      </QuestionCard>
-
-      {/* Q7 */}
-      <QuestionCard
-        id="u2q7"
-        badge="Q7"
-        badgeVariant="rep"
-        marks="4 marks"
-        marksVariant="m4"
-        title="What are Hash Functions? Explain MD5 and SHA. Compare them."
-      >
-        <Label>Hash Functions</Label>
-        <BodyText>
-          A cryptographic hash function takes an input of arbitrary length and
-          produces a fixed-length output (hash/digest/fingerprint). Properties:
-          Deterministic (same input = same hash), Fast computation, Pre-image
-          resistance (can't find input from hash), Collision resistance (can't
-          find two inputs with same hash), Avalanche effect (small change =
-          completely different hash).
-        </BodyText>
-        <Table
-          headers={["Feature", "MD5", "SHA-1", "SHA-256 (SHA-2)"]}
-          rows={[
-            [
-              "Output size",
-              "128 bits (32 hex chars)",
-              "160 bits (40 hex chars)",
-              "256 bits (64 hex chars)",
-            ],
-            ["Rounds", "64", "80", "64"],
-            ["Block size", "512 bits", "512 bits", "512 bits"],
-            ["Speed", "Very fast", "Fast", "Moderate"],
-            [
-              "Status",
-              "Broken — collision attacks demonstrated (2004)",
-              "Broken — SHAttered attack (2017)",
-              "Currently secure",
-            ],
-            [
-              "Use today",
-              "Only checksums/non-security file verification",
-              "Deprecated in TLS",
-              "TLS 1.3, SSH, code signing, git commits",
-            ],
-          ]}
-        />
-        <Label>Applications</Label>
-        <Grid cols={2}>
-          <Card title="Password Storage">
-            Passwords are stored as hashes (never plaintext). bcrypt, scrypt, or
-            Argon2 (not MD5/SHA-1) with salt to prevent rainbow table attacks.
-          </Card>
-          <Card title="Data Integrity">
-            File download checksums, git commits, blockchain (SHA-256 in
-            Bitcoin), software signing (code integrity).
-          </Card>
-          <Card title="Digital Signatures">
-            Hash the message first, then sign the hash (much faster than signing
-            raw data). RSA-SHA256, ECDSA-SHA256.
-          </Card>
-          <Card title="HMAC">
-            Hash-based Message Authentication Code — combines hash with secret
-            key to provide both integrity and authentication.
-          </Card>
-        </Grid>
-      </QuestionCard>
-
-      {/* Q8 */}
-      <QuestionCard
-        id="u2q8"
-        badge="Q8"
-        badgeVariant="rep"
-        marks="4 marks"
-        marksVariant="m4"
-        title="What is a Digital Signature? How does it work? What are its applications?"
-      >
-        <Label>Digital Signature Overview</Label>
-        <BodyText>
-          A digital signature is an electronic equivalent of a handwritten
-          signature, providing authentication, integrity, and non-repudiation
-          for digital messages or documents. Based on asymmetric cryptography —
-          the signer uses their private key, and verification uses their public
-          key.
-        </BodyText>
-        <Label>How Digital Signatures Work</Label>
-        <Step n={1}>
-          <strong>Signing (Sender side):</strong> Sender computes hash of the
-          message: H = Hash(M).
-        </Step>
-        <Step n={2}>
-          Sender encrypts the hash with their private key: S = E(privKey, H). S
-          is the digital signature.
-        </Step>
-        <Step n={3}>
-          Sender transmits both M (message) and S (signature) to receiver.
-        </Step>
-        <Step n={4}>
-          <strong>Verification (Receiver side):</strong> Receiver decrypts
-          signature using sender's public key: H' = D(pubKey, S).
-        </Step>
-        <Step n={5}>Receiver independently computes: H = Hash(M).</Step>
-        <Step n={6}>
-          If H' == H, the signature is valid — message is authentic and
-          unmodified.
-        </Step>
-        <Note>
-          Only the sender's private key could have produced S. Since the private
-          key is secret, no one else could have signed it → Non-repudiation. If
-          M was changed in transit, H' ≠ H → Integrity protection.
-        </Note>
-        <Label>Applications</Label>
-        <Grid cols={3}>
-          <Card title="Email Security">
-            S/MIME and PGP use digital signatures to authenticate email senders
-            and ensure message integrity.
-          </Card>
-          <Card title="Code Signing">
-            Software companies sign executables and updates so OS can verify
-            authenticity before installation.
-          </Card>
-          <Card title="SSL/TLS">
-            Web server presents a certificate signed by a trusted CA. Browser
-            verifies the CA's digital signature to establish trust.
-          </Card>
-          <Card title="Legal Documents">
-            e-Signing platforms (DocuSign, Adobe Sign) use digital signatures
-            that are legally binding in many jurisdictions.
-          </Card>
-          <Card title="Blockchain">
-            Bitcoin/Ethereum transactions are signed with ECDSA to prove
-            ownership and prevent unauthorized transfers.
-          </Card>
-          <Card title="PKI">
-            Foundation of Public Key Infrastructure — CAs digitally sign
-            certificates to establish a chain of trust.
-          </Card>
-        </Grid>
-      </QuestionCard>
-
-      <SectionLabel>Part B — New K-Scheme questions</SectionLabel>
-
-      {/* NQ1 */}
-      <QuestionCard
-        id="u2nq1"
-        badge="NQ1"
+        id="u2nq7"
+        badge="NQ7"
         badgeVariant="new"
         marks="4 marks"
         marksVariant="m4"
-        title="Explain Block Cipher modes of operation: ECB, CBC, CFB, OFB. When would you use each?"
+        title="Explain Multi-factor Authentication (MFA) with a suitable example. Why is MFA more secure than single-factor authentication?"
       >
-        <BodyText>
-          Block ciphers like AES encrypt fixed-size blocks. When encrypting data
-          larger than one block, a mode of operation defines how successive
-          blocks are handled.
+        <Label>What is Multi-factor Authentication (MFA)?</Label>
+        <BodyText className="mb-2">
+          Multi-factor Authentication (MFA) is a security mechanism that requires
+          a user to provide two or more independent verification factors from different categories to prove their identity
+          before gaining access. Even if one factor is compromised, the attacker cannot gain access without the others.
         </BodyText>
-        <Table
-          headers={["Mode", "Full Name", "How it works", "Weakness/Use case"]}
-          rows={[
-            [
-              "ECB",
-              "Electronic Codebook",
-              "Each block encrypted independently with same key. Same plaintext block → same ciphertext block.",
-              "INSECURE — reveals patterns (identical blocks → identical ciphertext). Never use for real data.",
-            ],
-            [
-              "CBC",
-              "Cipher Block Chaining",
-              "Each plaintext block is XORed with the previous ciphertext block before encryption. Requires IV (initialization vector).",
-              "Secure; cannot parallelize encryption. Used in SSL/TLS (legacy), file encryption.",
-            ],
-            [
-              "CFB",
-              "Cipher Feedback",
-              "Operates as a stream cipher — encrypts the IV, XORs with plaintext to produce ciphertext. Previous ciphertext fed back.",
-              "No padding needed; error propagates. Used for streaming data.",
-            ],
-            [
-              "OFB",
-              "Output Feedback",
-              "Like CFB but feeds back the output of the cipher (not the ciphertext). Keystream is generated independently.",
-              "Bit errors do not propagate. Used in noisy channels (satellite). But IV must be unique.",
-            ],
-          ]}
-        />
+
+        <Label>The three authentication factor categories</Label>
+        <Grid cols={3}>
+          <Card>
+            <strong>Factor 1: Something you know</strong>
+            Password, PIN, security question answer, passphrase. This is knowledge-based authentication.
+          </Card>
+          <Card>
+            <strong>Factor 2: Something you have</strong>
+            OTP (One-Time Password) sent to phone, hardware token (RSA SecurID), smart card, authenticator app (Google Authenticator).
+          </Card>
+          <Card>
+            <strong>Factor 3: Something you are</strong>
+            Biometric: fingerprint scan, iris scan, face recognition, voice recognition. Based on unique physical traits.
+          </Card>
+        </Grid>
+
+        <Label>Step-by-step example (Online Banking with MFA)</Label>
+        <Step n={1}>
+          User visits the bank website and enters their username and password. (Factor 1: Something you know)
+        </Step>
+        <Step n={2}>
+          The bank's system verifies the password is correct, then sends a 6-digit OTP to the user's registered
+          mobile number via SMS. (Factor 2: Something you have)
+        </Step>
+        <Step n={3}>
+          The user enters the OTP on the website within 30 seconds. Only now is access granted to the bank account.
+        </Step>
+        <Step n={4}>
+          For a high-value transaction (e.g., fund transfer), the bank may additionally ask for a fingerprint scan on
+          the mobile app. (Factor 3: Something you are)
+        </Step>
+
+        <Hr />
+
+        <Label>Why MFA is more secure than single-factor authentication</Label>
+        <Bullet>
+          In single-factor authentication, if the password is stolen (via phishing, keylogger, data breach), the
+          attacker gains complete access immediately.
+        </Bullet>
+        <Bullet>
+          With MFA, stealing the password alone is not enough. The attacker would also need physical possession of
+          the user's phone (for OTP) or the user's biometrics — making attacks exponentially harder.
+        </Bullet>
+        <Bullet>
+          MFA protects against phishing, credential stuffing, brute force attacks, and keyloggers — all of which only
+          capture the first factor.
+        </Bullet>
+
         <Note>
-          Modern recommendation: Use AES-GCM (Galois/Counter Mode) which
-          provides both encryption and authentication in a single pass. CTR mode
-          is also widely used for its parallelizability.
+          Real-world statistic: Microsoft reports that MFA blocks 99.9% of automated credential-based
+          attacks, even when the password has been compromised.
         </Note>
       </QuestionCard>
 
-      {/* NQ2 */}
+      {/* NQ8 */}
       <QuestionCard
-        id="u2nq2"
-        badge="NQ2"
+        id="u2nq8"
+        badge="NQ8"
         badgeVariant="new"
         marks="4 marks"
         marksVariant="m4"
-        title="What is Public Key Infrastructure (PKI)? Explain its components and how it works."
+        title="Explain Token-based Authentication. What are the types of tokens used in access control systems?"
       >
-        <Label>PKI Overview</Label>
-        <BodyText>
-          Public Key Infrastructure (PKI) is a framework of policies, processes,
-          technologies, and standards for managing digital certificates and
-          public-key encryption to enable secure electronic transfer of
-          information over networks.
+        <Label>What is Token-based Authentication?</Label>
+        <BodyText className="mb-2">
+          Token-based authentication is a security mechanism in which a user
+          first provides their credentials (username + password), and upon successful verification, the system issues a
+          digital token. This token is then used for all subsequent access requests during the session — instead of
+          re-sending the password each time. The token proves the user's identity and defines their permissions.
         </BodyText>
-        <Label>PKI Components</Label>
-        <Grid cols={2}>
-          <Card title="Certificate Authority (CA)">
-            Trusted third party that issues, signs, and revokes digital
-            certificates. Root CAs are self-signed; intermediate CAs are signed
-            by Root CAs. Examples: DigiCert, Let's Encrypt, Comodo.
-          </Card>
-          <Card title="Registration Authority (RA)">
-            Offloads certificate enrollment tasks from the CA. Verifies the
-            identity of certificate requestors before forwarding requests to the
-            CA for signing.
-          </Card>
-          <Card title="Digital Certificate (X.509)">
-            Electronic document binding a public key to an entity. Contains:
-            subject name, public key, issuer (CA) name, validity period, serial
-            number, CA's digital signature.
-          </Card>
-          <Card title="Certificate Revocation List (CRL)">
-            List of certificates that have been revoked before their expiry date
-            (e.g., due to key compromise). OCSP is the modern online alternative
-            for real-time revocation checking.
-          </Card>
-          <Card title="Certificate Store">
-            Local repository on client/server where trusted CA certificates are
-            stored. Browser trusts websites whose certificates chain back to a
-            trusted root CA in this store.
-          </Card>
-          <Card title="Key Escrow">
-            Optional: Copies of private keys stored securely by a trusted third
-            party for recovery purposes. Used in enterprise environments.
-          </Card>
-        </Grid>
-        <Label>How PKI enables HTTPS</Label>
+
+        <Label>How it works (step by step)</Label>
         <Step n={1}>
-          Website generates a key pair and submits a Certificate Signing Request
-          (CSR) to a CA.
+          <strong>Request:</strong> User sends login credentials (username and password) to the authentication server.
         </Step>
         <Step n={2}>
-          CA verifies domain ownership and signs the certificate with its
-          private key.
+          <strong>Verification:</strong> The server verifies the credentials against the database.
         </Step>
         <Step n={3}>
-          Website installs the signed certificate on its server.
+          <strong>Token issued:</strong> If valid, the server generates a signed token (e.g., JWT — JSON Web Token) and sends it back to the client.
         </Step>
         <Step n={4}>
-          Browser connects: server presents its certificate. Browser verifies
-          the CA's signature using the CA's public key (pre-installed in
-          browser's trust store).
+          <strong>Token used:</strong> For every subsequent request to access a resource, the client includes the token in the request header. The server validates the token without checking the password again.
         </Step>
         <Step n={5}>
-          If valid, browser trusts the server's public key and proceeds with TLS
-          handshake.
+          <strong>Expiry:</strong> Tokens have a limited validity period (e.g., 30 minutes). After expiry, re-authentication is required — reducing risk from token theft.
         </Step>
+
+        <Hr />
+
+        <Label>Types of tokens in access control systems</Label>
+        <Grid cols={2}>
+          <Card>
+            <strong>1. Hardware tokens (physical)</strong>
+            A small physical device (like a key fob or USB dongle) that generates a time-based OTP or stores a cryptographic key. Example: RSA SecurID token — generates a new 6-digit code every 60 seconds. Must be physically possessed by the user.
+          </Card>
+          <Card>
+            <strong>2. Software tokens (authenticator apps)</strong>
+            A mobile app that generates time-based OTPs (TOTP). Example: Google Authenticator, Microsoft Authenticator. Works like a hardware token but runs on a smartphone — no dedicated hardware needed.
+          </Card>
+          <Card>
+            <strong>3. JWT (JSON Web Token)</strong>
+            A compact, digitally signed digital token used in web applications and APIs. Contains claims (user ID, roles, expiry time) encoded in Base64. Server validates the signature to trust the token without database lookup on each request.
+          </Card>
+          <Card>
+            <strong>4. Smart card / Magnetic stripe card</strong>
+            A physical card containing an embedded chip or magnetic stripe storing authentication credentials. Used in physical access control (office entry) and contactless payment systems. Must be combined with a PIN for two-factor security.
+          </Card>
+        </Grid>
+        <Note>
+          Advantage: Token-based authentication is stateless — the server does not need to store session
+          data, making it scalable for distributed systems and APIs.
+        </Note>
+      </QuestionCard>
+
+      {/* NQ9 */}
+      <QuestionCard
+        id="u2nq9"
+        badge="NQ9"
+        badgeVariant="new"
+        marks="4 marks"
+        marksVariant="m4"
+        title="Define Authorization. State and explain the goals of Authorization in an information security context."
+      >
+        <Label>Definition of Authorization</Label>
+        <BodyText className="mb-2">
+          Authorization is the process of determining and enforcing what an
+          authenticated user, process, or system is permitted to do — which resources they can access and what operations
+          they can perform on those resources. Authorization always follows authentication. While authentication verifies
+          identity, authorization controls capability.
+        </BodyText>
+
+        <Label>Goals of Authorization in information security</Label>
+        <Step n={1}>
+          <strong>Prevent unauthorized access to resources:</strong> Ensure that authenticated users can only access
+          data, systems, and services that they have been explicitly permitted to use. For example, a bank teller can
+          view account balances but cannot approve large transactions — authorization enforces this boundary.
+        </Step>
+        <Step n={2}>
+          <strong>Enforce the Principle of Least Privilege (PoLP):</strong> Users should only have the minimum
+          permissions necessary to perform their specific job tasks, and nothing more. This limits the damage that can
+          be done if an account is compromised or if an insider acts maliciously.
+        </Step>
+        <Step n={3}>
+          <strong>Prevent privilege escalation:</strong> Ensure that users cannot gain higher-level permissions than
+          they are entitled to. Without proper authorization controls, a regular user might execute commands or access
+          files reserved for administrators.
+        </Step>
+        <Step n={4}>
+          <strong>Enable Audit and Accountability:</strong> Authorization systems log all access attempts (both
+          successful and denied), creating an audit trail. This supports forensic investigation after a security
+          incident and deters insider misuse because users know their actions are recorded.
+        </Step>
+        <Step n={5}>
+          <strong>Separation of Duties (SoD):</strong> Authorization enforces that no single user has complete
+          control over a critical process. For example, in financial systems, the person who initiates a payment cannot
+          also approve it — preventing fraud. Authorization policies implement this at the system level.
+        </Step>
+
+        <Hr />
+
+        <Label>Authorization in the AAA security model</Label>
+        <Grid cols={3}>
+          <Card>
+            <strong>Authentication</strong>
+            Verify identity (&quot;Who are you?&quot;). Grants entry into the system.
+          </Card>
+          <Card>
+            <strong>Authorization</strong>
+            Determine permissions (&quot;What can you do?&quot;). Controls what authenticated users can access.
+          </Card>
+          <Card>
+            <strong>Audit (Accounting)</strong>
+            Record actions (&quot;What did you do?&quot;). Maintains logs of all access events for review and compliance.
+          </Card>
+        </Grid>
+        <Note>
+          Example: A hospital employee logs in (Authentication). The system checks their role — &quot;Nurse&quot; —
+          and grants access to patient vitals but not billing records (Authorization). All their access events are logged
+          in the audit trail (Audit).
+        </Note>
       </QuestionCard>
     </div>
   );
