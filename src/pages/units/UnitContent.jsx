@@ -99,7 +99,7 @@ export default function UnitContent({ unitId, children }) {
   const icon = unitIcons[unitId - 1] ?? "📚";
 
   return (
-    <main className="min-h-screen" style={{ background: "#0d0f1a" }}>
+    <main className="min-h-screen" style={{ background: "var(--body-bg, #0d0f1a)", color: "var(--body-color, #e2e8f0)", transition: "background 0.35s ease, color 0.35s ease" }}>
       {/* ── Unit Header ─────────────────────────────── */}
       <header
         className="relative overflow-hidden pt-28 pb-16 px-6"
@@ -233,7 +233,7 @@ export default function UnitContent({ unitId, children }) {
           className="absolute bottom-0 left-0 right-0 h-16 pointer-events-none"
           aria-hidden="true"
           style={{
-            background: "linear-gradient(to bottom, transparent, #0d0f1a)",
+            background: "linear-gradient(to bottom, transparent, var(--body-bg, #0d0f1a))",
           }}
         />
       </header>
@@ -285,13 +285,13 @@ export default function UnitContent({ unitId, children }) {
               <span className="flex flex-col min-w-0">
                 <span
                   className="text-xs uppercase tracking-wider font-semibold mb-0.5"
-                  style={{ color: "#475569" }}
+                  style={{ color: "var(--text-muted)" }}
                 >
                   Previous
                 </span>
                 <span
                   className="font-bold truncate text-sm"
-                  style={{ color: "#e2e8f0" }}
+                  style={{ color: "var(--text-bright)" }}
                 >
                   {prevUnit.title}
                 </span>
@@ -321,13 +321,13 @@ export default function UnitContent({ unitId, children }) {
               <span className="flex flex-col min-w-0 items-end">
                 <span
                   className="text-xs uppercase tracking-wider font-semibold mb-0.5"
-                  style={{ color: "#475569" }}
+                  style={{ color: "var(--text-muted)" }}
                 >
                   Next
                 </span>
                 <span
                   className="font-bold truncate text-sm"
-                  style={{ color: "#e2e8f0" }}
+                  style={{ color: "var(--text-bright)" }}
                 >
                   {nextUnit.title}
                 </span>
@@ -350,11 +350,11 @@ export default function UnitContent({ unitId, children }) {
       <footer
         className="border-t py-8 text-center"
         style={{
-          borderColor: "rgba(255,255,255,0.06)",
-          background: "rgba(255,255,255,0.01)",
+          borderColor: "var(--divider, rgba(255,255,255,0.06))",
+          background: "var(--card-bg, rgba(255,255,255,0.01))",
         }}
       >
-        <div className="text-xs" style={{ color: "#334155" }}>
+        <div className="text-xs" style={{ color: "var(--text-muted)" }}>
           NIS Units · Network &amp; Information Security · MSBTE K-Scheme &copy;{" "}
           {new Date().getFullYear()}
         </div>
