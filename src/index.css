@@ -23,6 +23,165 @@
   --font-display: "Space Grotesk", system-ui, sans-serif;
 }
 
+/* ── Theme Variables ────────────────────────────────────────── */
+
+/* DEFAULT / DARK THEME ---------------------------------------- */
+:root,
+[data-theme="dark"] {
+  --body-bg: #0d0f1a;
+  --body-color: #e2e8f0;
+
+  --nav-bg: rgba(13, 15, 26, 0.78);
+  --nav-border: rgba(255, 255, 255, 0.07);
+  --nav-text: #e2e8f0;
+  --panel-bg: rgba(13, 15, 26, 0.95);
+
+  --orb-1: rgba(99, 102, 241, 0.15);
+  --orb-2: rgba(124, 58, 237, 0.12);
+  --orb-3: rgba(14, 165, 233, 0.06);
+
+  --scrollbar-track: #0d0f1a;
+
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --card-border: rgba(255, 255, 255, 0.07);
+  --card-border-open: rgba(255, 255, 255, 0.14);
+  --th-bg: rgba(255, 255, 255, 0.05);
+
+  --text-muted: #64748b;
+  --text-secondary: #94a3b8;
+  --text-bright: #e2e8f0;
+
+  --divider: rgba(255, 255, 255, 0.06);
+  --step-bg: rgba(255, 255, 255, 0.06);
+
+  --code-bg: rgba(0, 0, 0, 0.35);
+  --code-text: #7dd3fc;
+
+  --note-bg: rgba(59, 130, 246, 0.08);
+  --note-border: rgba(59, 130, 246, 0.5);
+  --note-text: #93c5fd;
+}
+
+/* LIGHT THEME ------------------------------------------------- */
+[data-theme="light"] {
+  --body-bg: #f1f5f9;
+  --body-color: #1e293b;
+
+  --nav-bg: rgba(255, 255, 255, 0.88);
+  --nav-border: rgba(0, 0, 0, 0.08);
+  --nav-text: #1e293b;
+  --panel-bg: rgba(255, 255, 255, 0.97);
+
+  --orb-1: rgba(99, 102, 241, 0.08);
+  --orb-2: rgba(124, 58, 237, 0.06);
+  --orb-3: rgba(14, 165, 233, 0.04);
+
+  --scrollbar-track: #e2e8f0;
+
+  --card-bg: rgba(0, 0, 0, 0.04);
+  --card-border: rgba(0, 0, 0, 0.1);
+  --card-border-open: rgba(0, 0, 0, 0.18);
+  --th-bg: rgba(0, 0, 0, 0.05);
+
+  --text-muted: #64748b;
+  --text-secondary: #475569;
+  --text-bright: #1e293b;
+
+  --divider: rgba(0, 0, 0, 0.07);
+  --step-bg: rgba(0, 0, 0, 0.07);
+
+  --code-bg: rgba(0, 0, 0, 0.06);
+  --code-text: #0369a1;
+
+  --note-bg: rgba(59, 130, 246, 0.06);
+  --note-border: rgba(59, 130, 246, 0.4);
+  --note-text: #1d4ed8;
+}
+
+/* OCEAN THEME ------------------------------------------------- */
+[data-theme="ocean"] {
+  --body-bg: #040d1a;
+  --body-color: #bae6fd;
+
+  --nav-bg: rgba(4, 13, 26, 0.82);
+  --nav-border: rgba(14, 165, 233, 0.15);
+  --nav-text: #bae6fd;
+  --panel-bg: rgba(4, 13, 26, 0.96);
+
+  --orb-1: rgba(14, 165, 233, 0.18);
+  --orb-2: rgba(6, 182, 212, 0.12);
+  --orb-3: rgba(56, 189, 248, 0.08);
+
+  --scrollbar-track: #040d1a;
+
+  --card-bg: rgba(14, 165, 233, 0.05);
+  --card-border: rgba(14, 165, 233, 0.14);
+  --card-border-open: rgba(14, 165, 233, 0.28);
+  --th-bg: rgba(14, 165, 233, 0.08);
+
+  --text-muted: #7dd3fc;
+  --text-secondary: #93c5fd;
+  --text-bright: #e0f2fe;
+
+  --divider: rgba(14, 165, 233, 0.1);
+  --step-bg: rgba(14, 165, 233, 0.08);
+
+  --code-bg: rgba(0, 30, 60, 0.5);
+  --code-text: #38bdf8;
+
+  --note-bg: rgba(6, 182, 212, 0.08);
+  --note-border: rgba(6, 182, 212, 0.5);
+  --note-text: #67e8f9;
+}
+
+/* FOREST THEME ------------------------------------------------ */
+[data-theme="forest"] {
+  --body-bg: #071409;
+  --body-color: #bbf7d0;
+
+  --nav-bg: rgba(7, 20, 9, 0.82);
+  --nav-border: rgba(16, 185, 129, 0.15);
+  --nav-text: #bbf7d0;
+  --panel-bg: rgba(7, 20, 9, 0.96);
+
+  --orb-1: rgba(16, 185, 129, 0.16);
+  --orb-2: rgba(5, 150, 105, 0.12);
+  --orb-3: rgba(52, 211, 153, 0.08);
+
+  --scrollbar-track: #071409;
+
+  --card-bg: rgba(16, 185, 129, 0.05);
+  --card-border: rgba(16, 185, 129, 0.14);
+  --card-border-open: rgba(16, 185, 129, 0.28);
+  --th-bg: rgba(16, 185, 129, 0.08);
+
+  --text-muted: #6ee7b7;
+  --text-secondary: #a7f3d0;
+  --text-bright: #d1fae5;
+
+  --divider: rgba(16, 185, 129, 0.1);
+  --step-bg: rgba(16, 185, 129, 0.08);
+
+  --code-bg: rgba(0, 30, 10, 0.5);
+  --code-text: #34d399;
+
+  --note-bg: rgba(5, 150, 105, 0.08);
+  --note-border: rgba(5, 150, 105, 0.5);
+  --note-text: #6ee7b7;
+}
+
+/* ── Theme dropdown entrance animation ──────────────────────── */
+@keyframes themeDropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 /* ── Resets & Base ──────────────────────────────────────────── */
 *,
 *::before,
@@ -36,11 +195,12 @@ html {
 
 body {
   min-height: 100vh;
-  background: #0d0f1a;
-  color: #e2e8f0;
+  background: var(--body-bg, #0d0f1a);
+  color: var(--body-color, #e2e8f0);
   font-family: "Inter", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background 0.35s ease, color 0.35s ease;
 }
 
 /* ── Animated Noise Texture Overlay ────────────────────────── */
@@ -97,7 +257,7 @@ body::after {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0d0f1a;
+  background: var(--scrollbar-track, #0d0f1a);
 }
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, #4f46e5, #7c3aed);
