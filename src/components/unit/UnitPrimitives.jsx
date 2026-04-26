@@ -2,7 +2,8 @@
  * src/components/unit/UnitPrimitives.jsx
  *
  * Reusable primitive components for rendering native JSX unit content.
- * Styled to match the dark glassmorphism design system in index.css.
+ * All colors use CSS variables so every theme (dark / light / ocean / forest)
+ * is applied automatically — no hardcoded hex values here.
  */
 
 import { useState } from "react";
@@ -12,7 +13,7 @@ export function SectionLabel({ children }) {
   return (
     <div
       className="text-xs font-bold uppercase tracking-widest mt-10 mb-3"
-      style={{ color: "#64748b", letterSpacing: "0.08em" }}
+      style={{ color: "var(--text-muted)", letterSpacing: "0.08em" }}
     >
       {children}
     </div>
@@ -39,8 +40,8 @@ export function QuestionCard({ id, badge, badgeVariant = "rep", marks, marksVari
     <div
       className="rounded-2xl mb-3 overflow-hidden transition-all duration-300"
       style={{
-        background: "rgba(255,255,255,0.03)",
-        border: `1px solid ${open ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.06)"}`,
+        background: "var(--card-bg)",
+        border: `1px solid ${open ? "var(--card-border-open, rgba(255,255,255,0.14))" : "var(--card-border)"}`,
       }}
     >
       {/* Header */}
@@ -57,7 +58,7 @@ export function QuestionCard({ id, badge, badgeVariant = "rep", marks, marksVari
         >
           {badge}
         </span>
-        <span className="text-sm font-semibold flex-1 leading-snug" style={{ color: "#e2e8f0" }}>
+        <span className="text-sm font-semibold flex-1 leading-snug" style={{ color: "var(--text-bright)" }}>
           {title}
         </span>
         {marks && (
@@ -68,7 +69,7 @@ export function QuestionCard({ id, badge, badgeVariant = "rep", marks, marksVari
         <span
           className="text-base shrink-0 transition-transform duration-300 font-bold"
           style={{
-            color: "#64748b",
+            color: "var(--text-muted)",
             transform: open ? "rotate(45deg)" : "rotate(0deg)",
           }}
         >
@@ -81,7 +82,7 @@ export function QuestionCard({ id, badge, badgeVariant = "rep", marks, marksVari
         <div
           id={`qbody-${id}`}
           className="px-4 pb-4 border-t"
-          style={{ borderColor: "rgba(255,255,255,0.06)" }}
+          style={{ borderColor: "var(--divider, rgba(255,255,255,0.06))" }}
         >
           {children}
         </div>
@@ -95,7 +96,7 @@ export function Label({ children }) {
   return (
     <div
       className="text-xs font-bold uppercase tracking-wider mt-4 mb-2"
-      style={{ color: "#64748b" }}
+      style={{ color: "var(--text-muted)" }}
     >
       {children}
     </div>
@@ -105,7 +106,7 @@ export function Label({ children }) {
 /* ── Body text paragraph ─────────────────────────────────────── */
 export function BodyText({ children, className = "" }) {
   return (
-    <p className={`text-sm leading-relaxed ${className}`} style={{ color: "#94a3b8" }}>
+    <p className={`text-sm leading-relaxed ${className}`} style={{ color: "var(--text-secondary)" }}>
       {children}
     </p>
   );
@@ -127,13 +128,13 @@ export function Card({ title, children }) {
     <div
       className="rounded-xl p-3 text-xs leading-relaxed"
       style={{
-        background: "rgba(255,255,255,0.04)",
-        border: "1px solid rgba(255,255,255,0.08)",
-        color: "#94a3b8",
+        background: "var(--card-bg)",
+        border: "1px solid var(--card-border)",
+        color: "var(--text-secondary)",
       }}
     >
       {title && (
-        <strong className="block mb-1 text-xs font-semibold" style={{ color: "#cbd5e1" }}>
+        <strong className="block mb-1 text-xs font-semibold" style={{ color: "var(--text-bright)" }}>
           {title}
         </strong>
       )}
@@ -145,14 +146,14 @@ export function Card({ title, children }) {
 /* ── Numbered step row ───────────────────────────────────────── */
 export function Step({ n, children }) {
   return (
-    <div className="flex gap-3 mb-2 text-sm leading-relaxed" style={{ color: "#94a3b8" }}>
+    <div className="flex gap-3 mb-2 text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
       <div
         className="flex items-center justify-center shrink-0 rounded-full text-xs font-bold mt-0.5"
         style={{
           width: 20,
           height: 20,
-          background: "rgba(255,255,255,0.06)",
-          color: "#64748b",
+          background: "var(--step-bg, rgba(255,255,255,0.06))",
+          color: "var(--text-muted)",
         }}
       >
         {n}
@@ -165,10 +166,10 @@ export function Step({ n, children }) {
 /* ── Bullet point row ────────────────────────────────────────── */
 export function Bullet({ children }) {
   return (
-    <div className="flex gap-2 mb-1.5 text-sm leading-relaxed" style={{ color: "#94a3b8" }}>
+    <div className="flex gap-2 mb-1.5 text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
       <div
         className="shrink-0 rounded-full mt-2"
-        style={{ width: 5, height: 5, background: "#475569" }}
+        style={{ width: 5, height: 5, background: "var(--text-muted)" }}
       />
       <div>{children}</div>
     </div>
@@ -177,7 +178,7 @@ export function Bullet({ children }) {
 
 /* ── Horizontal rule ─────────────────────────────────────────── */
 export function Hr() {
-  return <hr className="my-3" style={{ border: "none", borderTop: "1px solid rgba(255,255,255,0.06)" }} />;
+  return <hr className="my-3" style={{ border: "none", borderTop: "1px solid var(--divider, rgba(255,255,255,0.06))" }} />;
 }
 
 /* ── Monospace code block ────────────────────────────────────── */
@@ -186,9 +187,9 @@ export function Mono({ children }) {
     <pre
       className="text-xs rounded-xl p-3 mt-2 overflow-x-auto leading-relaxed whitespace-pre-wrap"
       style={{
-        background: "rgba(0,0,0,0.35)",
-        border: "1px solid rgba(255,255,255,0.07)",
-        color: "#7dd3fc",
+        background: "var(--code-bg, rgba(0,0,0,0.35))",
+        border: "1px solid var(--card-border)",
+        color: "var(--code-text, #7dd3fc)",
         fontFamily: "'JetBrains Mono', 'Fira Code', monospace",
       }}
     >
@@ -203,9 +204,9 @@ export function Note({ children }) {
     <div
       className="text-xs mt-3 px-3 py-2.5 rounded-r-xl leading-relaxed"
       style={{
-        background: "rgba(59,130,246,0.08)",
-        borderLeft: "3px solid rgba(59,130,246,0.5)",
-        color: "#93c5fd",
+        background: "var(--note-bg, rgba(59,130,246,0.08))",
+        borderLeft: "3px solid var(--note-border, rgba(59,130,246,0.5))",
+        color: "var(--note-text, #93c5fd)",
       }}
     >
       {children}
@@ -216,7 +217,7 @@ export function Note({ children }) {
 /* ── Data table ──────────────────────────────────────────────── */
 export function Table({ headers, rows }) {
   return (
-    <div className="overflow-x-auto mt-2 rounded-xl" style={{ border: "1px solid rgba(255,255,255,0.07)" }}>
+    <div className="overflow-x-auto mt-2 rounded-xl" style={{ border: "1px solid var(--card-border)" }}>
       <table className="w-full text-xs border-collapse">
         <thead>
           <tr>
@@ -225,9 +226,9 @@ export function Table({ headers, rows }) {
                 key={i}
                 className="px-3 py-2 text-left font-semibold"
                 style={{
-                  background: "rgba(255,255,255,0.05)",
-                  color: "#64748b",
-                  borderBottom: "1px solid rgba(255,255,255,0.07)",
+                  background: "var(--th-bg, rgba(255,255,255,0.05))",
+                  color: "var(--text-muted)",
+                  borderBottom: "1px solid var(--card-border)",
                 }}
               >
                 {h}
@@ -243,11 +244,11 @@ export function Table({ headers, rows }) {
                   key={j}
                   className="px-3 py-2 align-top leading-relaxed"
                   style={{
-                    color: "#94a3b8",
+                    color: "var(--text-secondary)",
                     borderBottom:
-                      i < rows.length - 1 ? "1px solid rgba(255,255,255,0.04)" : "none",
+                      i < rows.length - 1 ? "1px solid var(--divider, rgba(255,255,255,0.04))" : "none",
                     borderRight:
-                      j < row.length - 1 ? "1px solid rgba(255,255,255,0.04)" : "none",
+                      j < row.length - 1 ? "1px solid var(--divider, rgba(255,255,255,0.04))" : "none",
                   }}
                 >
                   {cell}
@@ -266,7 +267,7 @@ export function Code({ children }) {
   return (
     <code
       className="text-xs px-1.5 py-0.5 rounded"
-      style={{ background: "rgba(255,255,255,0.07)", color: "#7dd3fc" }}
+      style={{ background: "var(--code-bg, rgba(255,255,255,0.07))", color: "var(--code-text, #7dd3fc)" }}
     >
       {children}
     </code>
@@ -282,16 +283,16 @@ export function Flow({ steps }) {
           <div
             className="px-3 py-2 rounded-xl text-xs text-center font-medium"
             style={{
-              background: step.bg || "rgba(255,255,255,0.05)",
-              border: "1px solid rgba(255,255,255,0.08)",
-              color: "#cbd5e1",
+              background: step.bg || "var(--card-bg)",
+              border: "1px solid var(--card-border)",
+              color: "var(--text-bright)",
               minWidth: 80,
             }}
           >
             {step.label}
           </div>
           {i < steps.length - 1 && (
-            <span className="text-xs" style={{ color: "#475569" }}>→</span>
+            <span className="text-xs" style={{ color: "var(--text-muted)" }}>→</span>
           )}
         </div>
       ))}
@@ -308,9 +309,9 @@ export function DmzDiagram({ zones }) {
           <div
             className="px-3 py-2 rounded-xl text-xs text-center"
             style={{
-              background: zone.bg || "rgba(255,255,255,0.05)",
-              border: `1px solid ${zone.border || "rgba(255,255,255,0.1)"}`,
-              color: zone.color || "#cbd5e1",
+              background: zone.bg || "var(--card-bg)",
+              border: `1px solid ${zone.border || "var(--card-border)"}`,
+              color: zone.color || "var(--text-bright)",
               minWidth: 90,
             }}
           >
@@ -319,7 +320,7 @@ export function DmzDiagram({ zones }) {
             ))}
           </div>
           {i < zones.length - 1 && (
-            <span className="text-base" style={{ color: "#475569" }}>→</span>
+            <span className="text-base" style={{ color: "var(--text-muted)" }}>→</span>
           )}
         </div>
       ))}
