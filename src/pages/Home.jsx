@@ -90,7 +90,7 @@ const stats = [
 
 export default function Home() {
   return (
-    <main className="min-h-screen" style={{ background: "#0d0f1a" }}>
+    <main className="min-h-screen" style={{ background: "var(--body-bg, #0d0f1a)", color: "var(--body-color, #e2e8f0)", transition: "background 0.35s ease, color 0.35s ease" }}>
       {/* ── Hero Section ───────────────────────────────────────── */}
       <section
         className="hero-bg relative overflow-hidden pt-32 pb-24 px-6"
@@ -224,7 +224,7 @@ export default function Home() {
               <div
                 key={label}
                 className="flex flex-col items-center py-4 px-6"
-                style={{ background: "rgba(13,15,26,0.6)" }}
+                style={{ background: "var(--body-bg, rgba(13,15,26,0.6))" }}
               >
                 <span
                   className="text-2xl font-black"
@@ -278,7 +278,7 @@ export default function Home() {
               className="text-3xl sm:text-4xl font-black tracking-tight"
               style={{
                 fontFamily: "'Space Grotesk', sans-serif",
-                color: "#e2e8f0",
+                color: "var(--text-bright, #e2e8f0)",
               }}
             >
               Five Units.{" "}
@@ -288,7 +288,7 @@ export default function Home() {
 
           <p
             className="text-sm max-w-xs text-right"
-            style={{ color: "#64748b" }}
+            style={{ color: "var(--text-muted, #64748b)" }}
           >
             Click any card to explore solutions, key concepts, and practice
             questions.
@@ -409,11 +409,11 @@ export default function Home() {
       >
         <div
           className="text-xs font-medium uppercase tracking-widest mb-2"
-          style={{ color: "#334155" }}
+          style={{ color: "var(--text-muted, #334155)" }}
         >
           Network &amp; Information Security · 316317 · MSBTE K-Scheme
         </div>
-        <div className="text-xs" style={{ color: "#1e293b" }}>
+        <div className="text-xs" style={{ color: "var(--text-muted, #1e293b)" }}>
           &copy; {new Date().getFullYear()} Vedang Dhuri. All rights reserved.
         </div>
       </footer>
