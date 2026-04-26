@@ -6,21 +6,15 @@
  * - Magnetic-feel active pill with amber glow
  * - Logo letter-spacing animation on hover
  * - Smooth underline progress indicator on active link
+ * - Theme switcher popover
  */
 
 import { NavLink, Link } from "react-router-dom";
+import ThemeChanger from "./ThemeChanger.jsx";
 
 const UNIT_IDS = [1, 2, 3, 4, 5];
 
-const UNIT_COLORS = {
-  1: "rgba(99,102,241,0.8)",   // indigo
-  2: "rgba(124,58,237,0.8)",   // violet
-  3: "rgba(14,165,233,0.8)",   // sky
-  4: "rgba(20,184,166,0.8)",   // teal
-  5: "rgba(245,158,11,0.8)",   // amber
-};
-
-function unitLinkClass({ isActive }, id) {
+function unitLinkClass({ isActive }) {
   if (isActive) {
     return [
       "relative px-4 py-1.5 rounded-full text-sm font-semibold",
@@ -42,10 +36,10 @@ export default function Navbar() {
   return (
     <header
       style={{
-        background: "rgba(13, 15, 26, 0.75)",
+        background: "var(--nav-bg, rgba(13, 15, 26, 0.75))",
         backdropFilter: "blur(20px) saturate(180%)",
         WebkitBackdropFilter: "blur(20px) saturate(180%)",
-        borderBottom: "1px solid rgba(255,255,255,0.07)",
+        borderBottom: "1px solid var(--nav-border, rgba(255,255,255,0.07))",
         boxShadow: "0 4px 32px rgba(0,0,0,0.4)",
       }}
       className="fixed top-0 left-0 right-0 z-50"
@@ -85,24 +79,40 @@ export default function Navbar() {
             >
               NIS
             </span>
-            <span className="text-white"> Units</span>
+            <span style={{ color: "var(--nav-text, white)" }}> Units</span>
           </span>
         </Link>
 
-        {/* ── Unit links ── */}
-        <ul className="flex flex-wrap gap-1 items-center justify-end" role="list">
-          {UNIT_IDS.map((id) => (
-            <li key={id}>
-              <NavLink
-                to={`/unit/${id}`}
-                className={(state) => unitLinkClass(state, id)}
-              >
-                Unit {id}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
+        {/* ── Unit links + Theme changer ── */}
+        <div className="flex items-center gap-2">
+          <ul className="flex flex-wrap gap-1 items-center" role="list">
+            {UNIT_IDS.map((id) => (
+              <li key={id}>
+                <NavLink
+                  to={`/unit/${id}`}
+                  className={unitLinkClass}
+                >
+                  Unit {id}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+
+          {/* Divider */}
+          <div
+            style={{
+              width: "1px",
+              height: "20px",
+              background: "rgba(255,255,255,0.12)",
+              margin: "0 4px",
+              flexShrink: 0,
+            }}
+          />
+
+          <ThemeChanger />
+        </div>
       </nav>
     </header>
   );
 }
+
